@@ -1,0 +1,33 @@
+$env:PROJECT = "credit-risk-api-472608"
+$env:REGION  = "europe-north1"
+$env:REPO    = "credit-risk-repo"          # your existing repo
+$env:SERVICE = "credit-risk-api"
+$env:IMAGE   = "$env:REGION-docker.pkg.dev/$env:PROJECT/$env:REPO/credit-risk-api:latest"
+
+docker build -t $env:IMAGE .
+
+docker push $env:IMAGE
+
+gcloud run deploy $env:SERVICE `
+  --image $env:IMAGE `
+  --region $env:REGION `
+  --platform managed `
+  --allow-unauthenticated `
+  --set-env-vars "BUCKET_NAME=credit-risk-api-472608-artifacts"
+
+$svc = gcloud run services describe $env:SERVICE --region $env:REGION --format="value(status.url)"
+Invoke-WebRequest "$svc/health" | Select-Object -ExpandProperty Content | Write-Host
+
+
+
+
+
+
+
+
+gcloud run deploy $env:SERVICE `
+  --image $env:IMAGE `
+  --region $env:REGION `
+  --platform managed `
+  --allow-unauthenticated `
+  --set-env-vars "BUCKET_NAME=credit-risk-api-472608-artifacts,GCS_FEATURES_PATH=features_sample5.parquet,DECISION_THRESHOLD=0.18"

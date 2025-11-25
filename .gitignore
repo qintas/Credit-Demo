@@ -1,0 +1,19 @@
+# Raw Kaggle data (too large for GitHub)
+Data/
+
+# Feature store and cache artifacts
+artifacts/
+cache/
+catboost_info/
+learn/
+test/
+tmp/
+
+# Python cache / compiled files
+__pycache__/
+*.pyc
+
+# Logs and training traces
+*.log
+*.tsv
+events.out.tfevents

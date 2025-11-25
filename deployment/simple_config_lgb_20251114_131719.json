@@ -1,0 +1,68 @@
+{
+  "model_type": "lgb",
+  "timestamp": "20251114_131719",
+  "features": {
+    "all": [
+      "EXT_SOURCE_1",
+      "EXT_SOURCE_2",
+      "EXT_SOURCE_3",
+      "DAYS_BIRTH",
+      "CODE_GENDER",
+      "DAYS_EMPLOYED",
+      "AMT_INCOME_TOTAL",
+      "AMT_CREDIT",
+      "NAME_EDUCATION_TYPE",
+      "REGION_RATING_CLIENT",
+      "NAME_FAMILY_STATUS",
+      "FLAG_OWN_REALTY",
+      "CNT_CHILDREN",
+      "NAME_HOUSING_TYPE"
+    ],
+    "numeric": [
+      "EXT_SOURCE_1",
+      "EXT_SOURCE_2",
+      "EXT_SOURCE_3",
+      "DAYS_BIRTH",
+      "DAYS_EMPLOYED",
+      "AMT_INCOME_TOTAL",
+      "AMT_CREDIT",
+      "REGION_RATING_CLIENT",
+      "CNT_CHILDREN"
+    ],
+    "categorical": [
+      "CODE_GENDER",
+      "NAME_EDUCATION_TYPE",
+      "NAME_FAMILY_STATUS",
+      "FLAG_OWN_REALTY",
+      "NAME_HOUSING_TYPE"
+    ],
+    "count": 14
+  },
+  "hyperparameters": {
+    "boosting_type": "gbdt",
+    "class_weight": "balanced",
+    "colsample_bytree": 1.0,
+    "importance_type": "split",
+    "learning_rate": 0.1,
+    "max_depth": 4,
+    "min_child_samples": 20,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 300,
+    "n_jobs": 1,
+    "num_leaves": 31,
+    "objective": null,
+    "random_state": 42,
+    "reg_alpha": 0.0,
+    "reg_lambda": 0.0,
+    "subsample": 1.0,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 0,
+    "verbose": -1
+  },
+  "performance": {
+    "pr_auc": 0.23476628185651013,
+    "roc_auc": 0.7459612508472677
+  },
+  "threshold_default": 0.14183673469387756
+}

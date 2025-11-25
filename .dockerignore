@@ -1,0 +1,83 @@
+# ----------------------------
+# Python cache / temp files
+# ----------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+*.log
+
+# ----------------------------
+# Virtual environments / package caches
+# ----------------------------
+.venv/
+venv/
+env/
+.conda/
+pip-wheel-metadata/
+*.egg-info/
+*.whl
+
+# ----------------------------
+# Large data and training artifacts
+# ----------------------------
+data/
+datasets/
+Data/
+artifacts/
+cache/
+catboost_info/
+raw/
+tmp/
+logs/
+outputs/
+experiments/
+checkpoints/
+*.csv
+*.feather
+*.parquet
+*.xlsx
+*.zip
+*.tar
+*.gz
+
+# ----------------------------
+# Git & Node stuff
+# ----------------------------
+.git/
+.gitignore
+node_modules/
+*.lock
+
+# ----------------------------
+# Notebooks and local code not needed in runtime
+# ----------------------------
+*.ipynb
+notebooks/
+sandbox/
+research/
+
+# ----------------------------
+# Models you do NOT COPY in Dockerfile
+# (the Dockerfile copies only deployment/*.pkl/json)
+# ----------------------------
+models/
+training/
+mlruns/
+
+# ----------------------------
+# Default: ignore everything in deployment, then whitelist what Dockerfile needs
+# ----------------------------
+deployment/**
+!deployment/app.py
+!deployment/*.json
+!deployment/*.pkl
+
+# ----------------------------
+# Include only files referenced by Dockerfile
+# ----------------------------
+!feature_engineering.py
+!utils.py
+!requirements.txt
+!Dockerfile
